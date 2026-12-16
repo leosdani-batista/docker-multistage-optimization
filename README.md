@@ -1,5 +1,35 @@
 # Docker Multi-stage Build — Otimização de Imagens
 
+
+## Execução rápida via Docker Hub
+
+Para experimentar a aplicação, não é necessário instalar Go, clonar o repositório ou construir uma imagem Docker.
+
+Com o Docker instalado e em execução, abra um terminal e execute:
+
+```bash
+docker run --rm -it leosdanys/scratch-go:1.0
+```
+
+O Docker baixará automaticamente a imagem caso ela ainda não esteja disponível localmente.
+
+Digite seu primeiro nome quando solicitado.
+
+**Exemplo de saída:**
+
+```text
+Qual é seu nome: Leosdani
+Oi, Leosdani! Eu sou a linguagem Go!
+```
+
+A imagem foi construída utilizando Multi-stage Build, compilação estática em Go e Scratch, resultando em apenas 2,37 MB de espaço em disco no ambiente de testes.
+
+**Imagem no Docker Hub:**
+
+https://hub.docker.com/r/leosdanys/scratch-go
+
+Para estudar o processo de construção e reproduzir a otimização, siga as instruções de compilação disponíveis nas próximas seções deste README.
+
 ## Sobre o projeto
 
 Laboratório desenvolvido durante o Bootcamp Jornada DevOps com AWS - Impulso, da DIO, com o objetivo de construir, executar e otimizar imagens Docker utilizando Multi-stage Build e a linguagem Go.
