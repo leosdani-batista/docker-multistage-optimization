@@ -1,0 +1,17 @@
+# Etapa 1 - Compilação
+FROM golang AS builder
+
+WORKDIR /go/src/app
+
+COPY app.go .
+
+RUN CGO_ENABLED=0 go build -o app app.go
+
+# Etapa 2 - Execução
+FROM alpine
+
+WORKDIR /appexec
+
+COPY --from=builder /go/src/app/app .
+
+ENTRYPOINT ["./app"]

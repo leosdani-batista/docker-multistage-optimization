@@ -1,0 +1,13 @@
+FROM golang AS builder
+
+WORKDIR /app
+
+COPY app.go .
+
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o app app.go
+
+FROM scratch
+
+COPY --from=builder /app/app /app
+
+ENTRYPOINT ["/app"]
